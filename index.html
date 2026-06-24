@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة زفاف - عمر وسارة</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Reem+Kufi:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root{
+            --cream:#FBF7F1;
+            --cream-deep:#F2EAE0;
+            --ink:#352922;
+            --gold:#A9824C;
+            --gold-soft:#C9A66B;
+            --rose:#C98D86;
+            --charcoal:#2B231D;
+        }
+        *{box-sizing:border-box;}
+        body { font-family: 'Cairo', sans-serif; overflow-x: hidden; background:var(--cream); color:var(--ink); }
+        .font-display{ font-family:'Amiri', serif; }
+        .font-kufi{ font-family:'Reem Kufi', sans-serif; }
+
+        .animate-fade-in { animation: fadeIn 1.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(18px);} to { opacity:1; transform:translateY(0);} }
+
+        .animate-rise{ opacity:0; transform:translateY(30px); transition:opacity .9s ease, transform .9s ease; }
+        .animate-rise.in-view{ opacity:1; transform:translateY(0); }
+
+        .snowflake { position: fixed; top: -10px; z-index: 9999; user-select: none; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+
+        .divider{
+            display:flex; align-items:center; justify-content:center; gap:.75rem;
+        }
+        .divider::before, .divider::after{
+            content:""; height:1px; width:48px; background:linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .divider i{ color:var(--gold); font-size:.7rem; }
+
+        .ornate-border{
+            border:1px solid rgba(169,130,76,.35);
+        }
+
+        .gallery-item{ position:relative; overflow:hidden; cursor:pointer; border-radius:1.25rem; }
+        .gallery-item img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .6s ease; }
+        .gallery-item:hover img{ transform:scale(1.07); }
+        .gallery-item::after{
+            content:""; position:absolute; inset:0;
+            background:linear-gradient(180deg, transparent 55%, rgba(43,35,29,.55) 100%);
+            opacity:0; transition:opacity .4s ease;
+        }
+        .gallery-item:hover::after{ opacity:1; }
+        .gallery-item .gallery-icon{
+            position:absolute; bottom:14px; left:14px; color:#fff; opacity:0; transition:opacity .4s ease;
+            font-size:.9rem; display:flex; align-items:center; gap:.4rem;
+        }
+        .gallery-item:hover .gallery-icon{ opacity:1; }
+
+        #lightbox{ position:fixed; inset:0; background:rgba(20,15,12,.92); z-index:9998; display:none; align-items:center; justify-content:center; padding:1.5rem; }
+        #lightbox img{ max-width:92vw; max-height:88vh; border-radius:.75rem; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+
+        .nav-link{ position:relative; }
+        .nav-link::after{ content:""; position:absolute; right:0; bottom:-6px; width:0; height:2px; background:var(--gold); transition:width .3s ease; }
+        .nav-link:hover::after{ width:100%; }
+
+        .monogram{
+            font-family:'Amiri', serif; letter-spacing:.05em;
+        }
+
+        /* ✅ إضافة: تأثيرات محسّنة */
+        .pulse-ring {
+            animation: pulseRing 2s infinite;
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(169,130,76, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(169,130,76, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(169,130,76, 0); }
+        }
+
+        /* ✅ إضافة: Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,.15);
+            z-index: 10000;
+            animation: slideUp 0.4s ease-out;
+            border-right: 4px solid var(--gold);
+            max-width: 400px;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(2rem); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .toast.success { border-right-color: #10b981; }
+        .toast.error { border-right-color: #ef4444; }
+
+        /* ✅ إضافة: تحسين شكل الرسائل */
+        .wish-card {
+            transition: all 0.3s ease;
+        }
+        .wish-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,.1) !important;
+        }
+
+        /* ✅ إضافة: تحسين الـ form */
+        input:focus, textarea:focus, select:focus {
+            transform: scale(1.01);
+        }
+
+        /* ✅ إضافة: موجة تحميل */
+        .wave-loader {
+            display: inline-flex;
+            gap: 4px;
+        }
+        .wave-loader span {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: wave 1.4s infinite;
+        }
+        .wave-loader span:nth-child(2) { animation-delay: 0.2s; }
+        .wave-loader span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes wave {
+            0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+            30% { opacity: 1; transform: translateY(-10px); }
+        }
+
+        /* ✅ إضافة: زر المشاركة */
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .share-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 1.2rem;
+        }
+        .share-btn:hover {
+            transform: scale(1.1) rotate(-5deg);
+        }
+    </style>
+</head>
+<body class="bg-[var(--cream)] text-[var(--ink)]">
+
+    <!-- موسيقى الخلفية -->
+    <button id="musicBtn" class="fixed bottom-6 right-6 z-50 bg-[var(--gold)] text-white w-12 h-12 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition duration-300 cursor-pointer pulse-ring">
+        <i id="musicIcon" class="fa-solid fa-music text-lg"></i>
+    </button>
+    <audio id="weddingAudio" loop preload="auto">
+        <source src="audio/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- شريط تنقل علوي -->
+    <nav class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-[var(--cream)]/80 border-b border-[var(--gold)]/15">
+        <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+            <span class="monogram text-2xl text-[var(--gold)]">عمر <span class="text-[var(--rose)]">&</span> سارة</span>
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                <a href="#hero" class="nav-link">الرئيسية</a>
+                <a href="#details" class="nav-link">التفاصيل</a>
+                <a href="#memories" class="nav-link">ذكريات</a>
+                <a href="#wishes" class="nav-link">رسائل</a>
+                <a href="#rsvp" class="nav-link">تأكيد الحضور</a>
+            </div>
+            <a href="#wishes" class="md:hidden bg-[var(--rose)] text-white text-xs font-bold px-4 py-2 rounded-full">رسالة للعروسين</a>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section id="hero" class="relative h-screen flex flex-col items-center justify-center text-center bg-cover bg-center px-4" style="background-image: linear-gradient(180deg, rgba(20,15,12,.55), rgba(20,15,12,.72)), url('images/img3.jpeg');">
+        <div class="text-white animate-fade-in z-10 max-w-2xl">
+            <p class="text-lg md:text-xl mb-5 tracking-widest font-light opacity-90">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <p class="text-base md:text-lg mb-2 opacity-85">يسعدنا ويشرفنا دعوتكم لحضور حفل زفاف</p>
+            <h1 class="font-display text-6xl md:text-8xl font-bold my-6 tracking-wide">عمر <span class="text-[var(--gold-soft)]">&</span> سارة</h1>
+            <div class="divider my-6 opacity-80"><i class="fa-solid fa-gem"></i></div>
+            <p class="text-lg md:text-2xl mt-4 font-light italic font-display leading-relaxed">"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا"</p>
+            <a href="#rsvp" class="mt-10 inline-block bg-[var(--gold)] hover:bg-[var(--gold-soft)] text-white px-10 py-4 rounded-full transition duration-300 transform hover:scale-105 shadow-2xl font-bold text-lg">تأكيد الحضور</a>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fa-solid fa-chevron-down text-2xl opacity-70"></i>
+        </div>
+    </section>
+
+    <!-- العداد التنازلي -->
+    <section class="py-20 bg-white text-center shadow-sm relative">
+        <div class="divider mb-4"><i class="fa-solid fa-heart"></i></div>
+        <h2 class="font-display text-4xl md:text-5xl mb-10 font-bold text-[var(--gold)]">الوقت المتبقي على الفرح</h2>
+        <div class="flex justify-center gap-4 md:gap-8 max-w-xl mx-auto px-4" dir="ltr">
+            <div class="bg-[var(--cream)] p-6 rounded-2xl min-w-[80px] md:min-w-[110px] shadow-md ornate-border hover:shadow-lg transition">
+                <span id="days" class="block text-3xl md:text-5xl font-bold text-[var(--gold)]">00</span>
+                <span class="text-xs md:text-sm text-gray-500 font-bold mt-1 block">أيام</span>
+            </div>
+            <div class="bg-[var(--cream)] p-6 rounded-2xl min-w-[80px] md:min-w-[110px] shadow-md ornate-border hover:shadow-lg transition">
+                <span id="hours" class="block text-3xl md:text-5xl font-bold text-[var(--gold)]">00</span>
+                <span class="text-xs md:text-sm text-gray-500 font-bold mt-1 block">ساعات</span>
+            </div>
+            <div class="bg-[var(--cream)] p-6 rounded-2xl min-w-[80px] md:min-w-[110px] shadow-md ornate-border hover:shadow-lg transition">
+                <span id="minutes" class="block text-3xl md:text-5xl font-bold text-[var(--gold)]">00</span>
+                <span class="text-xs md:text-sm text-gray-500 font-bold mt-1 block">دقائق</span>
+            </div>
+            <div class="bg-[var(--cream)] p-6 rounded-2xl min-w-[80px] md:min-w-[110px] shadow-md ornate-border hover:shadow-lg transition">
+                <span id="seconds" class="block text-3xl md:text-5xl font-bold text-[var(--gold)]">00</span>
+                <span class="text-xs md:text-sm text-gray-500 font-bold mt-1 block">ثواني</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- تفاصيل الحفل -->
+    <section id="details" class="py-24 px-4 max-w-5xl mx-auto text-center">
+        <div class="divider mb-4"><i class="fa-solid fa-gem"></i></div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-[var(--gold)] mb-16">تفاصيل الحفل</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="animate-rise bg-white p-10 rounded-3xl shadow-xl border border-gray-100 transform hover:-translate-y-2 transition duration-300">
+                <div class="w-16 h-16 bg-[var(--cream)] rounded-full flex items-center justify-center mx-auto mb-6 ornate-border">
+                    <i class="fa-solid fa-calendar-days text-3xl text-[var(--gold)]"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">التاريخ والميعاد</h3>
+                <p class="text-gray-700 text-lg font-bold">يوم الجمعة، 7 أغسطس 2026</p>
+                <p class="text-gray-500 mt-2 text-md">يبدا الفرح في تمام الساعة 8:00 مساءً</p>
+            </div>
+            <div class="animate-rise bg-white p-10 rounded-3xl shadow-xl border border-gray-100 transform hover:-translate-y-2 transition duration-300">
+                <div class="w-16 h-16 bg-[var(--cream)] rounded-full flex items-center justify-center mx-auto mb-6 ornate-border">
+                    <i class="fa-solid fa-location-dot text-3xl text-[var(--gold)]"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">مكان القاعة</h3>
+                <p class="text-gray-700 text-lg font-bold">قاعة Royal House</p>
+                <p class="text-gray-500 text-md mt-1">العاشر من رمضان - مجاورة 31 بجانب نادي شباب النصر</p>
+                <a href="https://www.google.com/maps?q=30.295936,31.764302" target="_blank" class="mt-6 inline-flex items-center gap-2 bg-[var(--charcoal)] hover:bg-[var(--gold)] text-white px-5 py-2.5 rounded-full text-sm font-bold transition duration-300 shadow">
+                    عرض على الخريطة <i class="fa-solid fa-location-arrow text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الذكريات -->
+    <section id="memories" class="relative py-24 px-4 bg-[var(--cream-deep)] overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <div class="divider mb-4"><i class="fa-solid fa-heart"></i></div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-[var(--gold)]">ذكريات</h2>
+                <p class="text-gray-600 mt-3 max-w-md mx-auto">لقطات من حكايتنا.. من أول خطوة لحدّ النهارده</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 auto-rows-[160px] md:auto-rows-[200px]">
+                <div class="gallery-item row-span-2"><img src="images/img1.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img2.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img3.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item row-span-2"><img src="images/img4.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img5.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img6.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item row-span-2"><img src="images/img7.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img8.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img9.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img10.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img11.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img12.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img13.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img14.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img15.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img16.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img17.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img18.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img19.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img20.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img21.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img22.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img23.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img24.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img25.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                <div class="gallery-item"><img src="images/img26.jpeg" alt="ذكرى" loading="lazy"><span class="gallery-icon"><i class="fa-solid fa-expand"></i> تكبير</span></div>
+                
+            </div>
+
+            <div class="mt-14 max-w-md mx-auto bg-white rounded-3xl shadow-xl ornate-border overflow-hidden">
+                <img src="images/kids-memory.jpg" alt="بداية الحكاية" class="w-full h-56 object-cover">
+                <p class="text-center font-display text-xl py-4 text-[var(--gold)]">وكل حكاية ليها بداية ❤️</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- رسائل التهنئة -->
+    <section id="wishes" class="py-24 px-4 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="divider mb-4"><i class="fa-solid fa-envelope-open-heart text-[var(--rose)]"></i></div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-[var(--gold)]">رسائل التهنئة</h2>
+                <p class="text-gray-600 mt-3 max-w-xl mx-auto">شارك معنا فرحتك ورسالة من القلب، سنعرضها في الفرح</p>
+            </div>
+
+            <!-- نموذج إضافة الرسالة -->
+            <div class="max-w-2xl mx-auto mb-16">
+                <div class="bg-[var(--cream-deep)] p-8 rounded-3xl shadow-lg ornate-border">
+                    <form id="wishesForm" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold mb-2 text-gray-700">الاسم الكريم</label>
+                            <input type="text" id="wisherName" name="wisherName" required class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:outline-none focus:border-[var(--gold)] text-right bg-white transition" placeholder="اكتب اسمك الثلاثي">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2 text-gray-700">رسالتك للعروسين</label>
+                            <textarea id="wishMessage" name="wishMessage" required rows="5" maxlength="500" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:outline-none focus:border-[var(--gold)] text-right bg-white resize-none transition" placeholder="اكتب رسالة من القلب تبارك فيها للعروسين..."></textarea>
+                            <p class="text-xs text-gray-400 mt-2"><span id="charCount">0</span>/500 حرف</p>
+                        </div>
+                        <button type="submit" id="wishSubmitBtn" class="w-full bg-[var(--rose)] hover:bg-[var(--charcoal)] text-white font-bold py-4 rounded-xl transition duration-300 shadow-lg cursor-pointer flex items-center justify-center gap-2">
+                            <span>إرسال الرسالة</span>
+                        </button>
+                    </form>
+                    <div id="wishSuccessMessage" class="hidden text-center text-green-600 font-bold mt-6 p-4 bg-green-50 rounded-xl">
+                        شكراً على رسالتك الغالية! ستُعرض في الفرح ❤️
+                    </div>
+                </div>
+            </div>
+
+            <!-- عرض الرسائل -->
+            <div>
+                <div class="flex items-center justify-center gap-3 mb-8">
+                    <h3 class="text-center font-display text-2xl font-bold text-[var(--gold)]">رسائل الحب والتهاني</h3>
+                    <span id="wishCount" class="bg-[var(--rose)] text-white font-bold px-4 py-2 rounded-full text-lg">0</span>
+                </div>
+                <div id="wishesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-[100px]">
+                    <!-- الرسائل ستظهر هنا بشكل ديناميكي -->
+                </div>
+                <p id="noWishes" class="text-center text-gray-500 text-lg py-8">كن أول من يبارك للعروسين ❤️</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- تأكيد الحضور -->
+    <section id="rsvp" class="py-24 bg-[#f3ebe1] px-4">
+        <div class="max-w-md mx-auto bg-white p-10 rounded-3xl shadow-2xl ornate-border">
+            <div class="divider mb-4"><i class="fa-solid fa-gem"></i></div>
+            <h2 class="font-display text-4xl font-bold text-center text-[var(--gold)] mb-2">تأكيد الحضور</h2>
+            <p class="text-center text-sm text-gray-500 mb-8">يسعدنا أن تشاركونا فرحتنا، يرجى تأكيد حضوركم قبل الحفل بوقت كافٍ</p>
+
+            <form id="rsvpForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-gray-700">الاسم الكريم</label>
+                    <input type="text" id="guestName" name="guestName" required class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:outline-none focus:border-[var(--gold)] text-right bg-[var(--cream)] transition" placeholder="اكتب اسمك الثلاثي هنا">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-gray-700">هل ستشرفنا بالحضور؟</label>
+                    <select id="attendance" name="attendance" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:outline-none focus:border-[var(--gold)] bg-[var(--cream)] transition">
+                        <option value="نعم، بكل سرور">نعم، سأحضر بكل سرور 🎉</option>
+                        <option value="أعتذر">أعتذر، لن أستطيع الحضور 😔</option>
+                    </select>
+                </div>
+                <div id="companionsBox">
+                    <label class="block text-sm font-bold mb-2 text-gray-700">عدد المرافقين</label>
+                    <select id="companions" name="companions" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:outline-none focus:border-[var(--gold)] bg-[var(--cream)] transition">
+                        <option value="0">بدون مرافقين (شخص واحد)</option>
+                        <option value="1">مرافق واحد</option>
+                        <option value="2">مرافقين اثنين</option>
+                        <option value="3">3 مرافقين</option>
+                        <option value="4">4 مرافقين</option>
+                        <option value="5">5 مرافقين</option>
+                        <option value="6">6 مرافقين</option>
+                    </select>
+                </div>
+                <button type="submit" id="submitBtn" class="w-full bg-[var(--gold)] hover:bg-[var(--gold-soft)] text-white font-bold py-4 rounded-xl transition duration-300 shadow-lg cursor-pointer flex items-center justify-center gap-2">
+                    <span>إرسال التأكيد</span>
+                </button>
+            </form>
+            <div id="successMessage" class="hidden text-center text-green-600 font-bold mt-6 p-4 bg-green-50 rounded-xl">
+                تم استلام تأكيد حضورك بنجاح. ننتظركم بكل حب وعقبال عندكم! 🎉
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center bg-white border-t border-[var(--gold)]/15">
+        <div class="divider mb-4"><i class="fa-solid fa-heart text-[var(--rose)]"></i></div>
+        <p class="font-display text-2xl text-[var(--gold)] mb-2">عمر & سارة</p>
+        <p class="text-sm text-gray-400">دامت دياركم عامرة بالأفراح والمسرات ❤️</p>
+        <!-- ✅ إضافة: أزرار المشاركة -->
+        <div class="share-buttons">
+            <button onclick="shareOnWhatsApp()" class="share-btn" style="background: #25D366;" title="شارك على WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </button>
+            <button onclick="shareOnFacebook()" class="share-btn" style="background: #1877F2;" title="شارك على Facebook">
+                <i class="fab fa-facebook"></i>
+            </button>
+            <button onclick="copyLink()" class="share-btn" style="background: var(--gold);" title="انسخ الرابط">
+                <i class="fa-solid fa-link"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- لايت بوكس لعرض الصور -->
+    <div id="lightbox">
+        <img id="lightboxImg" src="" alt="ذكرى">
+    </div>
+
+    <script>
+        // ✅ دالة عرض الإشعارات
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <i class="fa-solid fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        // ✅ دالة المشاركة على واتس اب
+        function shareOnWhatsApp() {
+            const text = "أنا مدعو في فرح عمر وسارة يوم الجمعة 7 أغسطس 2026 🎉❤️";
+            const url = `https://wa.me/?text=${encodeURIComponent(text + ' ' + window.location.href)}`;
+            window.open(url, '_blank');
+        }
+
+        // ✅ دالة المشاركة على فيسبوك
+        function shareOnFacebook() {
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
+            window.open(url, '_blank', 'width=600,height=400');
+        }
+
+        // ✅ دالة نسخ الرابط
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast('تم نسخ الرابط بنجاح! 📋', 'success');
+            });
+        }
+
+        // 1. العداد التنازلي
+        const weddingDate = new Date("August 7, 2026 20:00:00").getTime();
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.querySelectorAll("#days, #hours, #minutes, #seconds").forEach(el => el.innerText = "00");
+            }
+        }, 1000);
+
+        // 2. موسيقى الخلفية
+        const weddingAudio = document.getElementById("weddingAudio");
+        const musicBtn = document.getElementById("musicBtn");
+        const musicIcon = document.getElementById("musicIcon");
+        let isPlaying = false;
+
+        function updateMusicIcon() {
+            if (isPlaying) {
+                musicIcon.className = "fa-solid fa-pause";
+            } else {
+                musicIcon.className = "fa-solid fa-music";
+            }
+        }
+
+        function playMusic() {
+            weddingAudio.play().then(() => {
+                isPlaying = true;
+                updateMusicIcon();
+            }).catch(() => {
+                const startOnFirstInteraction = () => {
+                    weddingAudio.play().then(() => { isPlaying = true; updateMusicIcon(); });
+                };
+                document.addEventListener('click', startOnFirstInteraction, { once: true });
+                document.addEventListener('touchstart', startOnFirstInteraction, { once: true });
+                document.addEventListener('scroll', startOnFirstInteraction, { once: true });
+            });
+        }
+
+        window.addEventListener('load', playMusic);
+        musicBtn.addEventListener("click", () => {
+            if (isPlaying) {
+                weddingAudio.pause();
+                isPlaying = false;
+                updateMusicIcon();
+            } else {
+                playMusic();
+            }
+        });
+
+        // 3. تأثير تساقط الورد/القلوب
+        function createFlower() {
+            const flowers = ['🌸', '✨', '❤️', '🌹'];
+            const flower = document.createElement('div');
+            flower.classList.add('snowflake');
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flower.style.fontSize = Math.random() * 15 + 10 + 'px';
+            flower.style.opacity = Math.random();
+            document.body.appendChild(flower);
+            setTimeout(() => { flower.remove(); }, 5000);
+        }
+        setInterval(createFlower, 400);
+
+        // 4. إخفاء حقل المرافقين عند الاعتذار
+        const attendanceSelect = document.getElementById("attendance");
+        const companionsBox = document.getElementById("companionsBox");
+        attendanceSelect.addEventListener("change", (e) => {
+            companionsBox.style.display = (e.target.value === "أعتذر") ? "none" : "block";
+        });
+
+        // 5. ربط الـ RSVP بـ Google Sheets
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxzdzuHoJzIUVu-ZER5aGk3qcyFhdPu6NRcHJ_LEc3S9S_VO9BOsqRg7IfLx2Q3AwOO0Q/exec";
+        const rsvpForm = document.getElementById("rsvpForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const successMessage = document.getElementById("successMessage");
+
+        rsvpForm.addEventListener("submit", e => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<div class="wave-loader"><span></span><span></span><span></span></div> جاري إرسال التأكيد...`;
+            const formData = new FormData();
+            formData.append("الاسم", document.getElementById("guestName").value);
+            formData.append("الحضور", document.getElementById("attendance").value);
+            formData.append("المرافقين", document.getElementById("attendance").value === "أعتذر" ? "0" : document.getElementById("companions").value);
+
+            fetch(SCRIPT_URL, { method: 'POST', body: formData })
+                .then(response => {
+                    rsvpForm.reset();
+                    rsvpForm.style.display = "none";
+                    successMessage.style.display = "block";
+                    showToast('تم تأكيد حضورك بنجاح!', 'success');
+                    setTimeout(() => {
+                        rsvpForm.style.display = "block";
+                        successMessage.style.display = "none";
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = "إرسال التأكيد";
+                    }, 3000);
+                })
+                .catch(error => {
+                    showToast('حدث خطأ! حاول مرة أخرى', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = "إرسال التأكيد";
+                });
+        });
+
+        // 6. لايت بوكس لصور الذكريات
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        document.querySelectorAll(".gallery-item").forEach(item => {
+            item.addEventListener("click", (e) => {
+                const img = item.querySelector("img");
+                if (img) {
+                    lightboxImg.src = img.src;
+                    lightbox.style.display = "flex";
+                    e.stopPropagation();
+                }
+            });
+        });
+        lightbox.addEventListener("click", () => { lightbox.style.display = "none"; });
+
+        // 7. ظهور تدريجي للعناصر عند التمرير
+        const revealEls = document.querySelectorAll(".animate-rise");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add("in-view");
+            });
+        }, { threshold: 0.15 });
+        revealEls.forEach(el => observer.observe(el));
+
+        // 8. معالجة رسائل التهنئة
+        const wishesForm = document.getElementById("wishesForm");
+        const wishSubmitBtn = document.getElementById("wishSubmitBtn");
+        const wishSuccessMessage = document.getElementById("wishSuccessMessage");
+        const wishesContainer = document.getElementById("wishesContainer");
+        const noWishes = document.getElementById("noWishes");
+        const wishMessage = document.getElementById("wishMessage");
+        const charCount = document.getElementById("charCount");
+        const wishCount = document.getElementById("wishCount");
+
+        wishMessage.addEventListener("input", () => {
+            charCount.innerText = wishMessage.value.length;
+        });
+
+        const WISHES_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxzdzuHoJzIUVu-ZER5aGk3qcyFhdPu6NRcHJ_LEc3S9S_VO9BOsqRg7IfLx2Q3AwOO0Q/exec";
+        
+        wishesForm.addEventListener("submit", e => {
+            e.preventDefault();
+            wishSubmitBtn.disabled = true;
+            wishSubmitBtn.innerHTML = `<div class="wave-loader"><span></span><span></span><span></span></div> جاري إرسال...`;
+            
+            const formData = new FormData();
+            formData.append("type", "wish");
+            formData.append("الاسم", document.getElementById("wisherName").value);
+            formData.append("الرسالة", document.getElementById("wishMessage").value);
+
+            fetch(WISHES_SCRIPT_URL, { method: 'POST', body: formData })
+                .then(response => {
+                    document.getElementById("wisherName").value = "";
+                    wishMessage.value = "";
+                    charCount.innerText = "0";
+                    wishSuccessMessage.style.display = "block";
+                    showToast('شكراً على رسالتك الغالية! ❤️', 'success');
+                    setTimeout(() => {
+                        wishSuccessMessage.style.display = "none";
+                        wishSubmitBtn.disabled = false;
+                        wishSubmitBtn.innerHTML = "إرسال الرسالة";
+                        loadWishes();
+                    }, 2500);
+                })
+                .catch(error => {
+                    showToast('حدث خطأ! حاول مرة أخرى', 'error');
+                    wishSubmitBtn.disabled = false;
+                    wishSubmitBtn.innerHTML = "إرسال الرسالة";
+                });
+        });
+
+        // ✅ تحسين: تحميل وعرض الرسائل بشكل أفضل
+        function loadWishes() {
+            fetch(WISHES_SCRIPT_URL + "?type=getWishes")
+                .then(response => response.json())
+                .then(data => {
+                    const wishes = Array.isArray(data) ? data : (data.wishes || []);
+                    const filteredWishes = wishes.filter(w => w && (w.الاسم || w.name));
+                    
+                    if (filteredWishes.length > 0) {
+                        noWishes.style.display = "none";
+                        wishCount.innerText = filteredWishes.length;
+                        wishesContainer.innerHTML = filteredWishes.map((wish, index) => {
+                            const name = wish.الاسم || wish.name || 'ضيف';
+                            const message = wish.الرسالة || wish.message || wish;
+                            const firstLetter = name.charAt(0);
+                            return `
+                                <div class="wish-card bg-gradient-to-br from-[var(--cream)] to-[var(--cream-deep)] p-6 rounded-2xl shadow-md ornate-border animate-fade-in" style="animation-delay: ${index * 0.1}s;">
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <div class="w-10 h-10 bg-[var(--rose)] rounded-full flex items-center justify-center text-white font-bold text-lg">
+                                            ${firstLetter}
+                                        </div>
+                                        <p class="font-bold text-gray-700">${name}</p>
+                                    </div>
+                                    <p class="text-gray-600 leading-relaxed text-right text-sm">${message}</p>
+                                </div>
+                            `;
+                        }).join('');
+                    } else {
+                        noWishes.style.display = "block";
+                        wishCount.innerText = "0";
+                        wishesContainer.innerHTML = "";
+                    }
+                })
+                .catch(error => {
+                    console.log("جاري محاولة جلب الرسائل...");
+                });
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(loadWishes, 1000);
+        });
+        setInterval(loadWishes, 8000);
+    </script>
+</body>
+</html>
